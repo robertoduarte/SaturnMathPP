@@ -635,6 +635,8 @@ namespace SaturnMath::Tests
             static_assert(b.Floor() == -4, "Floor of negative value");
             static_assert(b.Ceil() == -3, "Ceil of negative value");
             static_assert(b.Round() == -3, "Round of negative value");
+            static_assert(Fxp(-2.7).Round() == -3, "Round of negative value above a half");
+            static_assert(Fxp::BuildRaw(-0x7FFFFFFF).Round() == Fxp::MinValue(), "Round next to MinValue");
 
             // Test exact positive integers
             constexpr Fxp c(7.0);
