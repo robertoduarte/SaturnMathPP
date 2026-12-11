@@ -22,10 +22,12 @@ jobs:
         uses: actions/checkout@v7
       - name: Compile the tests
         # test_main.hpp includes every test header, as the README describes; the exit code is kept for the report
+        # (the step runs with -e, so a failed compilation must be caught with || to reach the next steps)
         run: |
           export PATH="$PATH:/opt/saturn/toolchain/bin"
           sh-elf-g++ --version | head -1
-          echo '#include "tests/test_main.hpp"' | sh-elf-g++ -m2 -std=c++23 -fno-exceptions -fno-rtti -fsyntax-only -x c++ - 2> compile.log; echo $? > compile_exit_code
+          echo 0 > compile_exit_code
+          echo '#include "tests/test_main.hpp"' | sh-elf-g++ -m2 -std=c++23 -fno-exceptions -fno-rtti -fsyntax-only -x c++ - 2> compile.log || echo $? > compile_exit_code
           cat compile.log
       - name: Convert test results
         # Fails when a test fails, after writing the report

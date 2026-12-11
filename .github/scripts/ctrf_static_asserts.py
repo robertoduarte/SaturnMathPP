@@ -26,7 +26,7 @@ def blank_comments(text):
             end = text.find("*/", i + 2)
             end = n if end < 0 else end + 2
             out.append(re.sub(r"[^\n]", " ", text[i:end])); i = end
-        elif text[i] in "\"'":
+        elif text[i] == '"' or (text[i] == "'" and not text[i - 1:i].isalnum()):  # 1'000 is a digit separator
             quote, j = text[i], i + 1
             while j < n and text[j] != quote:
                 j += 2 if text[j] == "\\" else 1
