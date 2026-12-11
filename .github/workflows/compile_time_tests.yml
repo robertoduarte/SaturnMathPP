@@ -9,6 +9,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   tests:
     name: Compile-time tests (sh-elf-g++)
@@ -20,6 +23,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Compile the tests
         # test_main.hpp includes every test header, as the README describes; the exit code is kept for the report
         # (the step runs with -e, so a failed compilation must be caught with || to reach the next steps)
@@ -40,8 +45,6 @@ jobs:
           report-path: './uts.json'
           summary-report: true
           failed-folded-report: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Archive report
         if: always()
         uses: actions/upload-artifact@v7
